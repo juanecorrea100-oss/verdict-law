@@ -9,7 +9,6 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 export const metadata: Metadata = {
   title: 'Houston Car Accident Lawyer | Calloway Injury Law',
   description: 'Injured in Houston? Get a free case review from Calloway Injury Law. No fee unless we win. Response within 24 hours.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
