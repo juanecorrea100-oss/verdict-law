@@ -149,3 +149,13 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* 3D attorney portrait */
+.attorney-3d { --look-x: 0; --look-y: 0; position: relative; touch-action: pan-y; }
+.attorney-office { position: absolute; inset: -5%; background: url('/ethan-3d/office.webp') 50% 0 / cover; transform: translate3d(calc(var(--look-x) * 3.5%), calc(var(--look-y) * 1.5%), 0); transition: transform .35s ease-out; }
+.attorney-photo { transition: opacity .6s; }
+.attorney-3d.is-ready .attorney-photo { opacity: 0; }
+/* Taller than the frame, so his head rises out of it */
+.attorney-canvas { position: absolute; inset: -14% 0 0; overflow: hidden; border-radius: 0 0 1.5rem 1.5rem; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.attorney-3d.is-ready .attorney-canvas { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .attorney-office, .attorney-photo, .attorney-canvas { transition: none; } }
