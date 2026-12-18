@@ -85,10 +85,6 @@ button { cursor: pointer; }
 .review-card { flex: 0 0 280px; min-height: 188px; border: 1px solid var(--line); border-radius: 1rem; background: #fff; padding: 1.1rem; animation: review-scroll 34s linear infinite; }
 .review-avatar { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: 50%; background: var(--navy); color: #fff; font-size: .7rem; font-weight: 700; }
 @keyframes review-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-100% - 1rem)); } }
-.video-card { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.25rem; background: var(--navy); }
-.video-card::after { position: absolute; inset: 0; content: ''; background: linear-gradient(0deg, rgb(15 30 51 / 60%), transparent 70%); }
-.video-overlay { position: absolute; z-index: 1; inset: auto 1.5rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
-.play-circle { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; background: #fff; color: var(--navy); }
 .practice-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .9rem; background: #F0EEE9; color: var(--navy); }
 .practice-card { min-height: 230px; transition: transform .2s ease, box-shadow .2s ease; }
 .practice-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgb(15 30 51 / 8%); }
@@ -128,8 +124,6 @@ button { cursor: pointer; }
   .brand-mark { font-size: .78rem; }
   .brand-icon { width: 2rem; height: 2rem; }
   .cta-button { min-height: 44px; padding: .65rem 1rem; font-size: .78rem; }
-  .video-overlay { inset: auto .75rem .75rem; flex-direction: column; gap: .6rem; }
-  .play-circle { width: 2.8rem; height: 2.8rem; }
   footer { padding-bottom: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
