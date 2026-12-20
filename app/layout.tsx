@@ -1,14 +1,22 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+import { SiteShell } from '@/components/site'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Houston Car Accident Lawyer | Calloway Injury Law',
   description: 'Injured in Houston? Get a free case review from Calloway Injury Law. No fee unless we win. Response within 24 hours.',
+  openGraph: { siteName: 'Calloway Injury Law', type: 'website', locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [
       {
@@ -41,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-paper">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
-        {children}
+        <SiteShell>{children}</SiteShell>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
