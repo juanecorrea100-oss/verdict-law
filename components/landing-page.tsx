@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import {
-  ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CarFront, Check, Clock3, Gavel, GraduationCap,
+  ArrowRight, Award, BadgeCheck, Check, Clock3, Gavel, GraduationCap,
   HandCoins, Scale, Truck, type LucideIcon,
 } from 'lucide-react'
 import { FcGoogle } from 'react-icons/fc'
@@ -23,7 +23,6 @@ const stories: { amount: string; type: string; quote: string; name: string; city
   { amount: '$850K', type: 'Car accident', quote: 'I couldn’t work for six months. Ethan handled everything while I focused on getting better.', name: 'James R.', city: 'Pasadena, TX', color: '#1a73e8' },
   { amount: '$410K', type: 'Workplace injury', quote: 'My employer said I had no case. Ethan proved them wrong.', name: 'Daniel T.', city: 'Katy, TX', color: '#188038' },
 ]
-const practiceIcons = [CarFront, Truck, BriefcaseBusiness]
 const benefits: IncludedCard[] = [
   { title: 'Full accident investigation', description: 'We gather police reports, photos, video and witness statements before they disappear.', photo: '/included/investigation.jpg' },
   { title: 'All talks with the insurance company', description: 'We take over the calls, letters and offers, so you never have to argue with an adjuster.', photo: '/included/insurance.jpg' },
@@ -92,7 +91,7 @@ export default function LandingPage() {
         <Reveal className="mt-12 text-center"><h3 className="font-serif text-3xl text-navy">Your case could be next.</h3><CTAButton className="mt-5" /></Reveal>
       </div></section>
 
-      <section className="section-pad bg-white"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal><p className="eyebrow">Focused representation</p><h2 className="section-title mt-3">When life changes in a moment, we’re ready.</h2></Reveal><div className="mt-10 grid gap-5 md:grid-cols-3">{practiceAreas.map((area, i) => { const Icon = practiceIcons[i]; return <Reveal className="h-full" delay={i * .08} key={area.slug}><a href={`/practice-areas/${area.slug}`} className="practice-card"><span className="practice-icon"><Icon size={23} /></span><h3 className="mt-5 font-serif text-2xl text-navy">{area.title}</h3><p className="mt-3 flex-1 leading-relaxed text-muted">{area.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy">Learn more <ArrowRight size={15} /></span></a></Reveal> })}</div></div></section>
+      <section className="section-pad bg-white"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal><p className="eyebrow">Focused representation</p><h2 className="section-title mt-3">When life changes in a moment, we’re ready.</h2></Reveal><div className="mt-10 grid gap-5 md:grid-cols-3">{practiceAreas.map((area, i) => <Reveal className="h-full" delay={i * .08} key={area.slug}><a href={`/practice-areas/${area.slug}`} className="practice-card"><Image src={`/practice/${area.slug}.jpg`} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" /><h3 className="font-serif text-3xl">{area.title}</h3><p className="mt-3 leading-relaxed">{area.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">Learn more <ArrowRight size={15} /></span></a></Reveal>)}</div></div></section>
 
       <section className="section-pad overflow-hidden"><div className="mx-auto max-w-7xl px-5 md:px-8"><IncludedCarousel cards={benefits} /></div></section>
 
