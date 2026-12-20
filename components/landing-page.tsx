@@ -9,6 +9,7 @@ import { FcGoogle } from 'react-icons/fc'
 import { CaseReviewForm, CTAButton, Faq, Reveal, StarRow } from '@/components/site'
 import { IncludedCarousel, type IncludedCard } from '@/components/included-carousel'
 import { homeFaq } from '@/lib/faq'
+import { includedTopics } from '@/lib/included'
 import { practiceAreas } from '@/lib/practice-areas'
 
 const trustStats: [LucideIcon, string, string][] = [
@@ -24,13 +25,14 @@ const stories: { amount: string; type: string; quote: string; name: string; city
   { amount: '$410K', type: 'Workplace injury', quote: 'My employer said I had no case. Ethan proved them wrong.', name: 'Daniel T.', city: 'Katy, TX', color: '#188038' },
 ]
 const practiceIcons = [CarFront, Truck, BriefcaseBusiness]
-const benefits: IncludedCard[] = [
-  { title: 'Full accident investigation', icon: Search },
-  { title: 'All talks with the insurance company', icon: Handshake },
-  { title: 'Ethan’s cell number', icon: Smartphone, photo: '/ethan-calloway.png' },
-  { title: 'Medical records and bills', icon: FileText },
-  { title: 'Trial representation, if needed', icon: Scale },
-]
+const includedVisuals: Record<string, { icon: LucideIcon; photo?: string }> = {
+  'accident-investigation': { icon: Search },
+  'insurance-negotiations': { icon: Handshake },
+  'direct-access-to-your-attorney': { icon: Smartphone, photo: '/ethan-calloway.png' },
+  'medical-records-and-bills': { icon: FileText },
+  'trial-representation': { icon: Scale },
+}
+const benefits: IncludedCard[] = includedTopics.map(({ slug, card }) => ({ title: card, href: `/included/${slug}`, ...includedVisuals[slug] }))
 const steps = [
   ['Free case review', 'Tell us what happened. We’ll respond within 24 hours.'],
   ['We build your case', 'We gather the evidence and deal with the insurance companies.'],

@@ -47,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-paper">
+    <html lang="en" data-scroll-behavior="smooth" className="bg-paper">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
         <SiteShell>{children}</SiteShell>
         {process.env.NODE_ENV === 'production' && <Analytics />}

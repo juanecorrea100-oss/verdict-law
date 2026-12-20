@@ -90,10 +90,17 @@ button { cursor: pointer; }
 .included-dot[aria-current='true']::before { background: var(--navy); transform: scale(1.25); }
 .included-window { --card: min(68vw, 270px); --gap: 1rem; overflow: hidden; margin: 0 -1.25rem 0 -.75rem; padding-left: .75rem; touch-action: pan-y; mask-image: linear-gradient(to right, transparent, #000 .75rem, #000 82%, transparent); }
 .included-track { display: flex; gap: var(--gap); transform: translateX(calc(var(--position) * -1 * (var(--card) + var(--gap)))); transition: transform .65s cubic-bezier(.22, .8, .25, 1); }
-.included-card { position: relative; width: var(--card); flex: 0 0 var(--card); aspect-ratio: 5 / 7.6; overflow: hidden; border-radius: 1.1rem; background: linear-gradient(165deg, #1d3454, var(--navy) 62%); color: #fff; }
-.included-card:nth-child(even) { background: linear-gradient(165deg, #2c405c, #14263f 62%); }
+.included-track li { flex: 0 0 var(--card); }
+.included-card { position: relative; display: block; width: var(--card); aspect-ratio: 5 / 7.6; overflow: hidden; border-radius: 1.1rem; background: linear-gradient(165deg, #1d3454, var(--navy) 62%); color: #fff; }
+.included-track li:nth-child(even) .included-card { background: linear-gradient(165deg, #2c405c, #14263f 62%); }
 .included-card::after { position: absolute; inset: 0 0 50%; background: linear-gradient(rgb(15 30 51 / 82%), transparent); content: ''; }
 .included-card h3 { position: absolute; z-index: 1; top: 1.4rem; right: 1.4rem; left: 1.4rem; font-family: var(--font-playfair), Georgia, serif; font-size: 1.45rem; line-height: 1.2; }
+.included-card h3 span { display: flex; align-items: center; gap: .4rem; margin-top: .7rem; font-family: var(--font-inter), Arial, sans-serif; font-size: .875rem; font-weight: 600; }
+.included-card h3 svg { transition: transform .2s ease; }
+.included-card:hover h3 svg { transform: translateX(4px); }
+.included-card:focus-visible { outline: 3px solid var(--amber); outline-offset: -5px; }
+.included-card img, .included-art { transition: transform .4s ease; }
+.included-card:hover img, .included-card:hover .included-art { transform: scale(1.04); }
 .included-art { position: absolute; right: -12%; bottom: -6%; width: 88%; height: auto; color: var(--amber); }
 .process-section { background: #EFEDE8; }
 .process-card { display: grid; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; }
@@ -172,3 +179,4 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+main { scroll-margin-top: 6rem; }

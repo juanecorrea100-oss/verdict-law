@@ -1,16 +1,18 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 
-export type IncludedCard = { title: string; icon: LucideIcon; photo?: string }
+export type IncludedCard = { title: string; href: string; icon: LucideIcon; photo?: string }
 
 /** Looping card carousel. The cards are rendered three times so it can wrap without a visible jump. */
 export function IncludedCarousel({ cards }: { cards: IncludedCard[] }) {
   const count = cards.length
   const [position, setPosition] = useState(count)
   const [animate, setAnimate] = useState(true)
+  const windowRef = useRef<HTMLDivElement>(null)
   const touchStart = useRef<number | null>(null)
   const active = position % count
 
@@ -19,6 +21,12 @@ export function IncludedCarousel({ cards }: { cards: IncludedCard[] }) {
     if (next < 0 || next > count * 2) return
     setAnimate(true)
     setPosition(next)
+  }
+  // Keyboard focus makes the browser scroll the clipped window, so undo that and slide to the card instead.
+  const showFocused = (index: number) => {
+    if (windowRef.current) windowRef.current.scrollLeft = 0
+    setAnimate(true)
+    setPosition(index)
   }
   const recenter = () => {
     if (position >= count && position < count * 2) return
@@ -39,7 +47,9 @@ export function IncludedCarousel({ cards }: { cards: IncludedCard[] }) {
       <p className="sr-only" aria-live="polite">{cards[active].title}</p>
     </div>
     <div
+      ref={windowRef}
       className="included-window"
+      onScroll={(event) => { event.currentTarget.scrollLeft = 0 }}
       onTouchStart={(event) => { touchStart.current = event.touches[0].clientX }}
       onTouchEnd={(event) => {
         if (touchStart.current === null) return
@@ -53,10 +63,10 @@ export function IncludedCarousel({ cards }: { cards: IncludedCard[] }) {
         style={{ '--position': position, transition: animate ? undefined : 'none' } as React.CSSProperties}
         onTransitionEnd={(event) => { if (event.target === event.currentTarget) recenter() }}
       >
-        {[0, 1, 2].flatMap((copy) => cards.map(({ title, icon: Icon, photo }, i) => <li key={`${copy}-${title}`} className="included-card" aria-hidden={copy !== 1}>
+        {[0, 1, 2].flatMap((copy) => cards.map(({ title, href, icon: Icon, photo }, i) => <li key={`${copy}-${title}`} aria-hidden={copy !== 1}><Link href={href} className="included-card" draggable={false} tabIndex={copy === 1 ? undefined : -1} onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) showFocused(count + i) }}>
           {photo ? <Image src={photo} alt="" fill sizes="340px" className="object-cover object-top" /> : <Icon className="included-art" strokeWidth={0.8} aria-hidden />}
-          <h3>{title}</h3>
-        </li>))}
+          <h3>{title}<span>Learn more <ArrowRight size={15} /></span></h3>
+        </Link></li>))}
       </ul>
     </div>
   </div>
