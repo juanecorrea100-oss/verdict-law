@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { FcGoogle } from 'react-icons/fc'
 import { CaseReviewForm, CTAButton, Faq, Reveal, StarRow } from '@/components/site'
+import { IncludedCarousel, type IncludedCard } from '@/components/included-carousel'
 import { homeFaq } from '@/lib/faq'
 import { practiceAreas } from '@/lib/practice-areas'
 
@@ -23,12 +24,12 @@ const stories: { amount: string; type: string; quote: string; name: string; city
   { amount: '$410K', type: 'Workplace injury', quote: 'My employer said I had no case. Ethan proved them wrong.', name: 'Daniel T.', city: 'Katy, TX', color: '#188038' },
 ]
 const practiceIcons = [CarFront, Truck, BriefcaseBusiness]
-const benefits: [LucideIcon, string][] = [
-  [Search, 'Full accident investigation'],
-  [Handshake, 'All talks with the insurance company'],
-  [FileText, 'Medical records and bills'],
-  [Smartphone, 'Ethan’s direct cell number'],
-  [Scale, 'Trial representation, if needed'],
+const benefits: IncludedCard[] = [
+  { title: 'Full accident investigation', icon: Search },
+  { title: 'All talks with the insurance company', icon: Handshake },
+  { title: 'Ethan’s cell number', icon: Smartphone, photo: '/ethan-calloway.png' },
+  { title: 'Medical records and bills', icon: FileText },
+  { title: 'Trial representation, if needed', icon: Scale },
 ]
 const steps = [
   ['Free case review', 'Tell us what happened. We’ll respond within 24 hours.'],
@@ -93,7 +94,7 @@ export default function LandingPage() {
 
       <section className="section-pad bg-white"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal><p className="eyebrow">Focused representation</p><h2 className="section-title mt-3">When life changes in a moment, we’re ready.</h2></Reveal><div className="mt-10 grid gap-5 md:grid-cols-3">{practiceAreas.map((area, i) => { const Icon = practiceIcons[i]; return <Reveal className="h-full" delay={i * .08} key={area.slug}><a href={`/practice-areas/${area.slug}`} className="practice-card"><span className="practice-icon"><Icon size={23} /></span><h3 className="mt-5 font-serif text-2xl text-navy">{area.title}</h3><p className="mt-3 flex-1 leading-relaxed text-muted">{area.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy">Learn more <ArrowRight size={15} /></span></a></Reveal> })}</div></div></section>
 
-      <section className="section-pad"><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:px-8 lg:gap-20"><Reveal><p className="eyebrow">Included in every case</p><h2 className="section-title mt-3">You focus on healing. We handle the rest.</h2><CTAButton className="mt-8" /></Reveal><Reveal><ul className="divide-y divide-border border-y border-border">{benefits.map(([Icon, title]) => <li key={title} className="flex items-center gap-4 py-5 text-lg font-medium text-navy"><Icon size={24} strokeWidth={1.6} className="shrink-0 text-amber" />{title}</li>)}</ul></Reveal></div></section>
+      <section className="section-pad overflow-hidden"><div className="mx-auto max-w-7xl px-5 md:px-8"><IncludedCarousel cards={benefits} /></div></section>
 
       <section className="section-pad process-section"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal className="text-center"><h2 className="section-title mx-auto">How it works</h2><p className="mt-4 text-lg text-muted">Get an answer about your case within 24 hours.</p></Reveal><Reveal className="mt-12"><ol className="process-card">{steps.map(([title, desc], i) => <li key={title}><span aria-hidden>{i + 1}</span><div><h3>{title}</h3><p>{desc}</p></div></li>)}</ol></Reveal></div></section>
 
