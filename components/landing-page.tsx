@@ -2,14 +2,13 @@
 
 import Image from 'next/image'
 import {
-  ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CarFront, Check, Clock3, FileText, Gavel, GraduationCap,
-  HandCoins, Handshake, Scale, Search, Smartphone, Truck, type LucideIcon,
+  ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CarFront, Check, Clock3, Gavel, GraduationCap,
+  HandCoins, Scale, Truck, type LucideIcon,
 } from 'lucide-react'
 import { FcGoogle } from 'react-icons/fc'
 import { CaseReviewForm, CTAButton, Faq, Reveal, StarRow } from '@/components/site'
 import { IncludedCarousel, type IncludedCard } from '@/components/included-carousel'
 import { homeFaq } from '@/lib/faq'
-import { includedTopics } from '@/lib/included'
 import { practiceAreas } from '@/lib/practice-areas'
 
 const trustStats: [LucideIcon, string, string][] = [
@@ -25,14 +24,13 @@ const stories: { amount: string; type: string; quote: string; name: string; city
   { amount: '$410K', type: 'Workplace injury', quote: 'My employer said I had no case. Ethan proved them wrong.', name: 'Daniel T.', city: 'Katy, TX', color: '#188038' },
 ]
 const practiceIcons = [CarFront, Truck, BriefcaseBusiness]
-const includedVisuals: Record<string, { icon: LucideIcon; photo?: string }> = {
-  'accident-investigation': { icon: Search },
-  'insurance-negotiations': { icon: Handshake },
-  'direct-access-to-your-attorney': { icon: Smartphone, photo: '/ethan-calloway.png' },
-  'medical-records-and-bills': { icon: FileText },
-  'trial-representation': { icon: Scale },
-}
-const benefits: IncludedCard[] = includedTopics.map(({ slug, card }) => ({ title: card, href: `/included/${slug}`, ...includedVisuals[slug] }))
+const benefits: IncludedCard[] = [
+  { title: 'Full accident investigation', description: 'We gather police reports, photos, video and witness statements before they disappear.', photo: '/included/investigation.jpg' },
+  { title: 'All talks with the insurance company', description: 'We take over the calls, letters and offers, so you never have to argue with an adjuster.', photo: '/included/insurance.jpg' },
+  { title: 'Ethan’s cell number', description: 'Call or text your attorney directly, and get an update on your case every week.', photo: '/ethan-calloway.png' },
+  { title: 'Medical records and bills', description: 'We collect and organize every document to show what the accident really cost you.', photo: '/included/medical.jpg' },
+  { title: 'Trial representation, if needed', description: 'If the insurer refuses to pay fairly, we are ready to take your case to court.', photo: '/included/trial.jpg' },
+]
 const steps = [
   ['Free case review', 'Tell us what happened. We’ll respond within 24 hours.'],
   ['We build your case', 'We gather the evidence and deal with the insurance companies.'],
