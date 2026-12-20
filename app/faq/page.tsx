@@ -26,6 +26,5 @@ export default function FaqPage() {
     <h1 className="section-title mt-8">Straight answers to the questions injured clients ask us most</h1>
     <div className="mt-12"><FaqGroups groups={faqGroups} openFirst /></div>
     <div className="mt-12 rounded-2xl bg-navy p-6 text-white sm:p-8"><h2 className="font-serif text-2xl">Your question isn’t here?</h2><p className="mt-2 leading-relaxed text-white/75">Get answers about your specific case in 24 hours. Free and with no obligation.</p><CTAButton className="mt-5" /></div>
-    <p className="mt-6 text-xs leading-relaxed text-muted">The information in this FAQ is general and is not legal advice. Every case is different. Past results do not guarantee future outcomes.</p>
   </main>
 }
