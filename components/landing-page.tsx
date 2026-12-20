@@ -32,9 +32,9 @@ const benefits: IncludedCard[] = [
   { title: 'Trial representation, if needed', description: 'If the insurer refuses to pay fairly, we are ready to take your case to court.', photo: '/included/trial.jpg' },
 ]
 const steps = [
-  ['Free case review', 'Tell us what happened. We’ll respond within 24 hours.'],
-  ['We build your case', 'We gather the evidence and deal with the insurance companies.'],
-  ['You get paid', 'We fight for maximum compensation while you recover.'],
+  ['Free case review', 'Tell us what happened. We’ll respond within 24 hours.', '/steps/review.jpg'],
+  ['We build your case', 'We gather the evidence and deal with the insurance companies.', '/steps/evidence.jpg'],
+  ['You get paid', 'We fight for maximum compensation while you recover.', '/steps/paid.jpg'],
 ]
 const feeScenarios: { title: string; rate?: number; client?: string; fee?: string }[] = [
   { title: 'If we don’t win' },
@@ -96,7 +96,7 @@ export default function LandingPage() {
 
       <section className="section-pad overflow-hidden"><div className="mx-auto max-w-7xl px-5 md:px-8"><IncludedCarousel cards={benefits} /></div></section>
 
-      <section className="section-pad process-section"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal className="text-center"><h2 className="section-title mx-auto">How it works</h2><p className="mt-4 text-lg text-muted">Get an answer about your case within 24 hours.</p></Reveal><Reveal className="mt-12"><ol className="process-card">{steps.map(([title, desc], i) => <li key={title}><span aria-hidden>{i + 1}</span><div><h3>{title}</h3><p>{desc}</p></div></li>)}</ol></Reveal></div></section>
+      <section className="section-pad process-section"><div className="mx-auto max-w-7xl px-5 md:px-8"><Reveal className="text-center"><h2 className="section-title mx-auto">How it works</h2><p className="mt-4 text-lg text-muted">Get an answer about your case within 24 hours.</p></Reveal><Reveal className="mt-12"><ol className="process-card">{steps.map(([title, desc, photo], i) => <li key={title}><div className="process-photo"><Image src={photo} alt="" fill sizes="(min-width: 768px) 405px, 100vw" className="object-cover" /></div><div className="process-text"><span aria-hidden>{i + 1}</span><h3>{title}</h3><p>{desc}</p></div></li>)}</ol></Reveal></div></section>
 
       <section className="section-pad"><div className="mx-auto max-w-5xl px-5 md:px-8"><Reveal className="mx-auto max-w-2xl text-center"><p className="eyebrow">How much does a lawyer cost?</p><h2 className="section-title mt-3">You Pay Nothing Unless We Win</h2><p className="mt-4 text-lg text-muted">No upfront costs. No hourly fees. Here is where each $100 we recover goes.</p></Reveal>
         <Reveal className="mt-10"><div className="fee-panel">{feeScenarios.map(({ title, fee, client, rate }) => <div key={title} className="fee-row"><div><h3 className="font-serif text-xl text-navy">{title}</h3><p className="mt-1 text-sm text-muted">{rate ? `Our fee: ${rate}%` : 'Our fee: $0'}</p></div>{rate ? <div className="fee-bar"><div className="fee-client" style={{ width: `${100 - rate}%` }}><b>{client}</b><span>to you*</span></div><div className="fee-firm" style={{ width: `${rate}%` }}><b>{fee}</b><span>our fee</span></div></div> : <div className="fee-bar fee-empty"><b>$0</b><span>You owe us no fee</span></div>}</div>)}<p className="text-xs text-muted">*Before case expenses.</p></div></Reveal>
